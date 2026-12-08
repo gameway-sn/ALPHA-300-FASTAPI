@@ -1,4 +1,6 @@
-from fastapi import FastAPI
+
+from typing import Annotated
+from fastapi import FastAPI, Body
 
 app = FastAPI()
 
@@ -42,5 +44,11 @@ def health_check():
 
 
 @app.post("/posts")
-def create_post():
-    return {"message": "Post creation endpoint"}
+def create_post(payload: Annotated[dict, Body()]):
+    return {
+        "message": "Post received successfully",
+        "post": {
+            "title": payload["title"],
+            "content": payload["content"]
+        }
+    }
