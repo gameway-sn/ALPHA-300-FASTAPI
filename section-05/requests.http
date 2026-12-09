@@ -1,0 +1,46 @@
+# Optional VS Code REST Client examples. Swagger UI also works.
+# After creating a post, replace postId with its actual returned ID.
+@baseUrl = http://127.0.0.1:8000
+@postId = 1
+
+### GET all
+GET {{baseUrl}}/posts
+
+### POST - expect 201
+POST {{baseUrl}}/posts
+Content-Type: application/json
+
+{
+  "title": "Ram's backend post",
+  "content": "FastAPI with raw SQL"
+}
+
+### GET one - expect 200 if it exists
+GET {{baseUrl}}/posts/{{postId}}
+
+### PUT - expect 200 if it exists
+PUT {{baseUrl}}/posts/{{postId}}
+Content-Type: application/json
+
+{
+  "title": "Updated backend post",
+  "content": "Learning transactions",
+  "published": false
+}
+
+### DELETE - expect 204 with an empty body
+DELETE {{baseUrl}}/posts/{{postId}}
+
+### Repeat the GET above after DELETE - expect 404
+GET {{baseUrl}}/posts/{{postId}}
+
+### Invalid path - expect 422
+GET {{baseUrl}}/posts/abc
+
+### Invalid body - expect 422
+POST {{baseUrl}}/posts
+Content-Type: application/json
+
+{
+  "title": "Missing content"
+}
