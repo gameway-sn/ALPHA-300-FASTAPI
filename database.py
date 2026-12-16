@@ -1,0 +1,36 @@
+import os
+from dotenv import load_dotenv
+from sqlalchemy import URL, create_engine
+from sqlalchemy.orm import DeclarativeBase, sessionmaker
+
+load_dotenv()
+
+DATABASE_URL = URL.create(
+
+    drivername="postgresql+pg8000",
+    username=os.environ("DB_USER"),
+    password=os.environ("DB_PASSWORD"),
+    host=os.environ("DB_HOST"),
+    port=os.environ("DB_PORT"),
+    database=os.environ("DB_NAME")
+)
+
+
+engine = create_engine(
+    url=DATABASE_URL,
+    pool_pre_ping=True,
+    echo=True
+    )
+
+session_maker = sessionmaker(bind=engine)
+
+class Base(DeclarativeBase):
+    pass
+
+def get_db():
+    db = session_maker()
+
+    try:
+        yield
+    finally:
+        db.close()
